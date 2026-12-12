@@ -34,8 +34,8 @@
 <div class="label">Identificación requerida · Canal seguro</div>
 <h1>Acceso <span class="glow-r">restringido</span></h1>
 <div class="panel corner box" style="max-width:560px">
-<p style="margin-top:0">Esta misión es solo para el <b class="glow">Agente S.</b> Introduce el código de tu credencial de Altacort.</p>
-<div class="ans"><input class="code" id="gc" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="S7-····" style="width:230px;letter-spacing:.2em;font-size:22px"><button class="btn" id="gb">Identificarse</button></div>
+<p style="margin-top:0">Esta misión es solo para el <b class="glow">Agente S.</b> Introduce el código de 6 caracteres de tu credencial de Altacort.</p>
+<div class="ans"><input class="code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="······" style="width:230px;letter-spacing:.2em;font-size:22px"><button class="btn" id="gb">Identificarse</button></div>
 <div class="msg" id="gm"></div>
 </div></div></section>
 <section class="m" id="main" style="display:none"><div class="wrap">
@@ -64,7 +64,7 @@
 <footer><div class="wrap"><span>ALTACORT BIOSYSTEMS · CANAL SEGURO</span><span>Personajes y empresa ficticios · Escape room familiar</span></div></footer>
 <script>
 function typer(){var txt='Agente S.: alguien se ha llevado un frasco del armario de reactivos de Hale. Averigua qué contenía.',i=0,el=document.getElementById('typer');(function w(){if(i<=txt.length){el.textContent=txt.slice(0,i++);setTimeout(w,24);}})();}
-(function(){var C='S7-C6HE',g=document.getElementById('gc'),m=document.getElementById('gm');
+(function(){var C='RGG767',g=document.getElementById('gc'),m=document.getElementById('gm');
 function norm(x){return x.toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function abrir(){document.getElementById('gate').style.display='none';document.getElementById('main').style.display='block';typer();}
 try{if(sessionStorage.getItem('dosc-auth-s')==='1'){abrir();return;}}catch(e){}
