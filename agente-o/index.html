@@ -58,14 +58,16 @@
 </div>
 </div></section>
 <footer><div class="wrap"><span>ALTACORT BIOSYSTEMS · CANAL SEGURO</span><span>Personajes y empresa ficticios · Escape room familiar</span></div></footer>
+<script src="../media/stats.js"></script>
 <script>
+doscLog('visita','O');
 function typer(){var txt='Agente O.: la baliza de emergencia del Laboratorio 7 sigue encendida. Está repitiendo tu cifra.',i=0,el=document.getElementById('typer');(function w(){if(i<=txt.length){el.textContent=txt.slice(0,i++);setTimeout(w,24);}})();}
-(function(){var C='CM9Y4M',g=document.getElementById('gc'),m=document.getElementById('gm');
+(function(){var gf=0,C='CM9Y4M',g=document.getElementById('gc'),m=document.getElementById('gm');
 function norm(x){return x.toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function abrir(){document.getElementById('gate').style.display='none';document.getElementById('main').style.display='block';typer();}
 try{if(sessionStorage.getItem('dosc-auth-o')==='1'){abrir();return;}}catch(e){}
-function go(){if(norm(g.value)===norm(C)){try{sessionStorage.setItem('dosc-auth-o','1');}catch(e){}m.className='msg glow';m.textContent='Identidad verificada';setTimeout(abrir,600);}
-else{m.className='msg glow-r';m.textContent='Credencial no válida · intento registrado';g.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');}}
+function go(){if(norm(g.value)===norm(C)){doscLog('acceso_ok','O',gf+1);try{sessionStorage.setItem('dosc-auth-o','1');}catch(e){}m.className='msg glow';m.textContent='Identidad verificada';setTimeout(abrir,600);}
+else{gf++;doscLog('acceso_fallo','O',gf);m.className='msg glow-r';m.textContent='Credencial no válida · intento registrado';g.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');}}
 document.getElementById('gb').onclick=go;g.addEventListener('keydown',function(e){if(e.key==='Enter')go();});})();
 (function(){var seq='...--',U=220,lamp=document.getElementById('lamp'),ctx;
 function plan(){var t=0,ev=[];for(var c of seq){var d=c==='.'?U:U*3;ev.push([t,1,d]);t+=d+U;}return {ev:ev,len:t+U*6};}
@@ -74,7 +76,7 @@ document.getElementById('snd').onclick=function(){ctx=ctx||new (window.AudioCont
  for(var k=0;k<2;k++){P.ev.forEach(function(e){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=700;o.connect(g);g.connect(ctx.destination);
   var s=t0+(k*P.len+e[0])/1000,d=e[2]/1000;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.25,s+.01);g.gain.setValueAtTime(.25,s+d-.01);g.gain.linearRampToValueAtTime(0,s+d);o.start(s);o.stop(s+d+.02);});}};})();
 (function(){var A='3',a=document.getElementById('a'),m=document.getElementById('msg'),f=0;
-function go(){var v=a.value.trim();if(v===A){document.getElementById('mision').style.display='none';document.getElementById('ok').style.display='block';try{localStorage.setItem('dosc-o',A);}catch(e){}window.scrollTo(0,0);}
-else{f++;m.className='msg glow-r';m.textContent=f>=3?'Pista: abre el manual de señales':'Cifra incorrecta · intento registrado';a.value='';a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');}}
+function go(){var v=a.value.trim();if(v===A){doscLog('mision_ok','O',f+1);document.getElementById('mision').style.display='none';document.getElementById('ok').style.display='block';try{localStorage.setItem('dosc-o',A);}catch(e){}window.scrollTo(0,0);}
+else{f++;doscLog('mision_fallo','O',f);if(f===3)doscLog('pista','O',f);m.className='msg glow-r';m.textContent=f>=3?'Pista: abre el manual de señales':'Cifra incorrecta · intento registrado';a.value='';a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');}}
 document.getElementById('b').onclick=go;a.addEventListener('keydown',function(e){if(e.key==='Enter')go();});})();
 </script></body></html>

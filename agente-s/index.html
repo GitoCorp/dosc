@@ -62,18 +62,20 @@
 </div>
 </div></section>
 <footer><div class="wrap"><span>ALTACORT BIOSYSTEMS · CANAL SEGURO</span><span>Personajes y empresa ficticios · Escape room familiar</span></div></footer>
+<script src="../media/stats.js"></script>
 <script>
+doscLog('visita','S');
 function typer(){var txt='Agente S.: alguien se ha llevado un frasco del armario de reactivos de Hale. Averigua qué contenía.',i=0,el=document.getElementById('typer');(function w(){if(i<=txt.length){el.textContent=txt.slice(0,i++);setTimeout(w,24);}})();}
-(function(){var C='RGG767',g=document.getElementById('gc'),m=document.getElementById('gm');
+(function(){var gf=0,C='RGG767',g=document.getElementById('gc'),m=document.getElementById('gm');
 function norm(x){return x.toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function abrir(){document.getElementById('gate').style.display='none';document.getElementById('main').style.display='block';typer();}
 try{if(sessionStorage.getItem('dosc-auth-s')==='1'){abrir();return;}}catch(e){}
-function go(){if(norm(g.value)===norm(C)){try{sessionStorage.setItem('dosc-auth-s','1');}catch(e){}m.className='msg glow';m.textContent='Identidad verificada';setTimeout(abrir,600);}
-else{m.className='msg glow-r';m.textContent='Credencial no válida · intento registrado';g.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');}}
+function go(){if(norm(g.value)===norm(C)){doscLog('acceso_ok','S',gf+1);try{sessionStorage.setItem('dosc-auth-s','1');}catch(e){}m.className='msg glow';m.textContent='Identidad verificada';setTimeout(abrir,600);}
+else{gf++;doscLog('acceso_fallo','S',gf);m.className='msg glow-r';m.textContent='Credencial no válida · intento registrado';g.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');}}
 document.getElementById('gb').onclick=go;g.addEventListener('keydown',function(e){if(e.key==='Enter')go();});})();
 
 (function(){var A='1',a=document.getElementById('a'),m=document.getElementById('msg'),f=0;
-function go(){var v=a.value.trim();if(v===A){document.getElementById('mision').style.display='none';document.getElementById('ok').style.display='block';try{localStorage.setItem('dosc-s',A);}catch(e){}window.scrollTo(0,0);}
-else{f++;m.className='msg glow-r';m.textContent=f>=3?'Pista: el agua es H₂O':'Cifra incorrecta · intento registrado';a.value='';a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');}}
+function go(){var v=a.value.trim();if(v===A){doscLog('mision_ok','S',f+1);document.getElementById('mision').style.display='none';document.getElementById('ok').style.display='block';try{localStorage.setItem('dosc-s',A);}catch(e){}window.scrollTo(0,0);}
+else{f++;doscLog('mision_fallo','S',f);if(f===3)doscLog('pista','S',f);m.className='msg glow-r';m.textContent=f>=3?'Pista: el agua es H₂O':'Cifra incorrecta · intento registrado';a.value='';a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');}}
 document.getElementById('b').onclick=go;a.addEventListener('keydown',function(e){if(e.key==='Enter')go();});})();
 </script></body></html>
