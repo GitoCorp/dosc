@@ -74,14 +74,14 @@ footer{text-align:center;color:#55607a;font-size:12px;letter-spacing:.15em;margi
 var NUM=[0,1,2,3,4,5,6,7,8,9,10];
 function rep(e,n){return Array(n+1).join(e);}
 var RETOS=[
- {lab:'RETO 1 · SUMA',q:'¿Cuántos frascos hay en total?',voz:'Reto uno. Suma. ¿Cuántos frascos hay en total?',
-  vis:'<div class="vis">'+rep('🧪',2)+'<span class="op">+</span>'+rep('🧪',3)+'</div>',ops:NUM.slice(1,9),ok:5},
- {lab:'RETO 2 · RESTA',q:'Había 6 bichitos y se escapan 2.<br>¿Cuántos quedan?',voz:'Reto dos. Resta. Había seis bichitos y se escapan dos. ¿Cuántos quedan?',
-  vis:'<div class="vis">'+rep('🦠',4)+'<span style="opacity:.25">'+rep('🦠',2)+'</span><span class="op">→</span>🏃‍♂️</div>',ops:NUM.slice(1,9),ok:4},
- {lab:'RETO 3 · MULTIPLICAR',q:'Hay 3 cajas con 2 llaves en cada una.<br>¿Cuántas llaves hay?',voz:'Reto tres. Multiplicar. Hay tres cajas con dos llaves en cada una. ¿Cuántas llaves hay?',
-  vis:'<div class="vis"><span class="grp">🔑🔑</span><span class="grp">🔑🔑</span><span class="grp">🔑🔑</span></div><div class="vis" style="font-size:34px">3 × 2 = ?</div>',ops:NUM.slice(3,11),ok:6},
- {lab:'RETO 4 · LETRA PERDIDA',q:'¿Qué letra falta en tu nombre de agente?',voz:'Reto cuatro. Letra perdida. ¿Qué letra falta en tu nombre de agente?',
-  vis:'<div class="big">L<u>?</u>NA 🌙</div>',ops:['A','E','U','O'],ok:'U'}
+ {lab:'RETO 1 · SUMA',q:'En el laboratorio hay 27 frascos verdes<br>y llegan 15 azules. ¿Cuántos hay?',voz:'Reto uno. Suma. En el laboratorio hay veintisiete frascos verdes y llegan quince azules. ¿Cuántos frascos hay?',
+  vis:'<div class="vis" style="font-size:40px">27 <span class="op">+</span> 15 = ?</div>',ops:[32,42,312,43],ok:42},
+ {lab:'RETO 2 · RESTA',q:'Había 50 bichitos en el tubo<br>y se escapan 18. ¿Cuántos quedan?',voz:'Reto dos. Resta. Había cincuenta bichitos en el tubo y se escapan dieciocho. ¿Cuántos quedan?',
+  vis:'<div class="vis" style="font-size:40px">50 <span class="op">−</span> 18 = ?</div>',ops:[38,32,42,28],ok:32},
+ {lab:'RETO 3 · MULTIPLICAR',q:'Hay 5 cajas con 4 llaves en cada una.<br>¿Cuántas llaves hay?',voz:'Reto tres. Multiplicar. Hay cinco cajas con cuatro llaves en cada una. ¿Cuántas llaves hay?',
+  vis:'<div class="vis" style="font-size:20px"><span class="grp">🔑🔑🔑🔑</span><span class="grp">🔑🔑🔑🔑</span><span class="grp">🔑🔑🔑🔑</span><span class="grp">🔑🔑🔑🔑</span><span class="grp">🔑🔑🔑🔑</span></div><div class="vis" style="font-size:34px">5 × 4 = ?</div>',ops:[9,16,20,24],ok:20},
+ {lab:'RETO 4 · LETRAS PERDIDAS',q:'La misma letra falta en los dos huecos.<br>¿Cuál es?',voz:'Reto cuatro. Letras perdidas. La misma letra falta en los dos huecos. ¿Cuál es?',
+  vis:'<div class="big" style="font-size:42px;letter-spacing:.08em">LAB<u>?</u>RAT<u>?</u>RIO 🔬</div>',ops:['A','E','O','U'],ok:'O'}
 ];
 var paso=0,ctx=null;
 var $=function(i){return document.getElementById(i);};
