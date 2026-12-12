@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTACORT · LAB-7 · Proyecto D.O.S.C.</title>
+<meta name="claude:search" content="Web de ficción de una empresa de biotecnología inventada para un escape room familiar. Estilo de laboratorio oscuro con neón, noticias inventadas, cuenta atrás y un vídeo bloqueado que se abre con un código de cuatro cifras. Incluye cuatro páginas de misión con acertijos: símbolos, Morse, química y binario.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="ALTACORT · LAB-7 · Proyecto D.O.S.C.">
+<meta property="og:description" content="Transmisión interceptada. Contenido cifrado. Solo para el equipo seleccionado.">
+<meta property="og:image" content="media/poster.jpg">
+<link rel="icon" href="media/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{padding:70px 0 80px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.2fr .9fr;gap:44px;align-items:center}
+@media (max-width:900px){.hero .grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(40px,6.6vw,84px);margin:16px 0 18px}
+.hero h1 span{display:block}
+.hero p{max-width:540px;color:var(--txt);margin:0 0 28px}
+.helix{position:absolute;right:-60px;top:-40px;width:420px;opacity:.07;pointer-events:none}
+.st .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:14px}
+.st .row:first-of-type{border-top:0}
+.st h3{font:13px/1 var(--mono);letter-spacing:.22em;color:var(--neon);padding:16px 18px;border-bottom:1px solid var(--line)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 18px 6px}
+.count div{border:1px solid var(--line);text-align:center;padding:10px 2px;background:#02080a}
+.count b{display:block;font:30px/1.1 var(--mono)}
+.count small{font-size:10px;letter-spacing:.2em;color:var(--dim)}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#000}
+.screen>img,.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.screen>img{filter:grayscale(.4) brightness(.45) contrast(1.1)}
+.lock{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at center,rgba(2,8,10,.55),rgba(2,8,10,.94))}
+.lockbox{text-align:center;padding:22px;max-width:520px}
+.slots{display:flex;justify-content:center;gap:10px;margin:18px 0 6px}
+.slots input{width:58px;height:70px;text-align:center;font:34px var(--mono);background:#02080a;border:1px solid var(--line);color:var(--neon);text-shadow:0 0 8px rgba(57,255,156,.8);border-radius:2px}
+.slots input:focus{outline:1px solid var(--neon);box-shadow:0 0 14px rgba(57,255,156,.35)}
+.slots .lab{display:flex;justify-content:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.slots .lab span{width:58px}
+@media (max-width:700px){
+ .screen{aspect-ratio:auto}
+ .screen>img{position:absolute;inset:0}
+ .lock{position:relative;padding:26px 0}
+ .pulse{width:88px!important;height:88px!important;margin:6px auto 12px!important}
+ .pulse span{font-size:34px!important}
+ .slots input{width:52px;height:62px}
+ .screen video{aspect-ratio:16/9;height:auto}
+}
+.cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--dim)}
+.news{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.news>.panel{grid-column:span 2}.news>.panel:nth-child(-n+2){grid-column:span 3}.news>.panel:nth-child(-n+2) .pic{height:230px}
+@media (max-width:900px){.news{grid-template-columns:1fr}.news>.panel,.news>.panel:nth-child(-n+2){grid-column:auto}}
+.news .panel{padding:0;overflow:hidden}
+.news .pic{height:170px;background:#061015;position:relative;border-bottom:1px solid var(--line)}
+.news .pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) brightness(.9)}
+.news .pic .tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6)}
+.news .bd{padding:18px}
+.news h3{font-size:24px;margin:8px 0 10px}
+.news p{margin:0;color:var(--dim);font-size:14px}
+.feed{margin-top:22px;border-top:1px solid var(--line)}
+.feed div{display:grid;grid-template-columns:120px 1fr 140px;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed div b{font:700 19px/1.2 var(--disp);letter-spacing:.03em;color:#dcebf0;text-transform:uppercase}
+@media (max-width:700px){.feed div{grid-template-columns:1fr}}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.team{grid-template-columns:repeat(2,1fr)}}
+.agent{padding:20px}
+.agent .L{font:700 64px/1 var(--disp)}
+.agent h3{font-size:22px;margin:8px 0 12px}
+.agent .ln{font-size:12px;letter-spacing:.12em;color:var(--dim);margin:6px 0}
+.agent .ln i{display:inline-block;height:9px;background:#1d3742;vertical-align:middle;margin-left:6px}
+.m7{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+@media (max-width:900px){.m7{grid-template-columns:1fr}}
+.rules{list-style:none;margin:0;padding:0;counter-reset:r}
+.rules li{counter-increment:r;padding:14px 0 14px 56px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.rules li:before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:12px;color:var(--neon);border:1px solid var(--neon);padding:3px 7px;font-size:13px;text-shadow:0 0 6px rgba(57,255,156,.7)}
+.rules b{color:#eaf6f9;font-weight:400}
+.big{font:700 120px/.9 var(--disp)}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,#ffcc00 0 12px,#000 12px 24px);margin:16px 0;opacity:.9}
+.pulse{width:150px;height:150px;border-radius:50%;margin:16px auto;border:2px solid var(--red);box-shadow:0 0 30px rgba(255,45,85,.6),inset 0 0 30px rgba(255,45,85,.4);animation:pulse 1.6s ease-in-out infinite;display:grid;place-items:center}
+@keyframes pulse{50%{transform:scale(.92);box-shadow:0 0 12px rgba(255,45,85,.35),inset 0 0 14px rgba(255,45,85,.25)}}
+</style>
+</head>
+<body>
+
+<div class="alert"><div class="track" id="ticker"><span>● Aviso de seguridad activo · LAB-7</span><span>Muestra M-7 · estado inestable</span><span>Responsable del proyecto · sin contacto</span><span>Equipo externo seleccionado · 4 agentes</span><span>Esperad instrucciones</span></div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 70 96"><path d="M14 4 C14 30 56 30 56 48 C56 66 14 66 14 92" fill="none" stroke="#39ff9c" stroke-width="6" stroke-linecap="round"/><path d="M56 4 C56 30 14 30 14 48 C14 66 56 66 56 92" fill="none" stroke="#22e6ff" stroke-width="6" stroke-linecap="round" opacity=".8"/><circle cx="35" cy="48" r="7" fill="#ff2d55"/></svg>
+  <span><b>ALTACORT</b><small>BIOSYSTEMS · LAB-7</small></span></a>
+  <nav><a href="#transmision">Transmisión</a><a href="#noticias">Registro</a><a href="#equipo">Equipo</a><a href="#m7">M-7</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <svg class="helix" viewBox="0 0 70 96"><path d="M14 4 C14 30 56 30 56 48 C56 66 14 66 14 92" fill="none" stroke="#39ff9c" stroke-width="3"/><path d="M56 4 C56 30 14 30 14 48 C14 66 56 66 56 92" fill="none" stroke="#22e6ff" stroke-width="3"/></svg>
+  <div class="grid">
+    <div>
+      <div class="label">Proyecto D.O.S.C. · Acceso restringido</div>
+      <h1><span style="white-space:nowrap">Laboratorio&nbsp;7</span><span class="glow">Contención</span><span class="glow-r">en peligro</span></h1>
+      <p><span class="typer" id="typer"></span></p>
+      <a class="btn r" href="#transmision">▶ Transmisión interceptada</a>
+    </div>
+    <div class="panel corner st">
+      <h3>// ESTADO EN TIEMPO REAL</h3>
+      <div class="row"><span>Nivel de alerta</span><span class="tag t-a">Nivel 3</span></div>
+      <div class="row"><span>Muestra M-7</span><span class="tag t-r"><span class="blink">●</span> Inestable</span></div>
+      <div class="row"><span>Dra. E. Hale</span><span class="tag t-d">Sin contacto</span></div>
+      <div class="row"><span>Último acceso</span><span class="tag t-d"><span class="redact">██████</span></span></div>
+      <div class="row"><span>Equipo externo</span><span class="tag t-n">4 agentes</span></div>
+      <div class="count">
+        <div><b class="glow" id="cd-d">--</b><small>DÍAS</small></div><div><b class="glow" id="cd-h">--</b><small>HORAS</small></div>
+        <div><b class="glow" id="cd-m">--</b><small>MIN</small></div><div><b class="glow" id="cd-s">--</b><small>SEG</small></div>
+      </div>
+      <div class="row" style="border-top:0"><span class="label" id="cd-label" style="color:var(--neon)">Activación del protocolo · 31·12</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="transmision" style="background:var(--bg2)"><div class="wrap">
+  <div class="head">
+    <div><div class="label">Origen: LAB-7 · CAM 02</div><h2>Transmisión <span class="glow-r">interceptada</span></h2></div>
+    <p>Enviada de forma automática desde una cuenta interna de Altacort. El remitente no ha vuelto a dar señales. Solo el equipo seleccionado puede descifrarla.</p>
+  </div>
+  <div class="screen panel corner" id="screen">
+    <img src="media/poster.jpg" alt="">
+    <div class="lock"><form class="lockbox" id="form" autocomplete="off">
+      <div class="pulse"><span class="glow-r" style="font:700 46px var(--disp)">!</span></div>
+      <h3 style="font-size:26px">Contenido cifrado</h3>
+      <p style="color:var(--dim);margin:8px 0 0;font-size:14px">Cada agente guarda una cifra. Sin las cuatro, no hay acceso.<br>El orden&hellip; está en el nombre del proyecto.</p>
+      <div class="slots">
+        <input maxlength="1" inputmode="numeric" aria-label="cifra 1"><input maxlength="1" inputmode="numeric" aria-label="cifra 2"><input maxlength="1" inputmode="numeric" aria-label="cifra 3"><input maxlength="1" inputmode="numeric" aria-label="cifra 4">
+      </div>
+      <button class="btn" type="submit">Descifrar</button>
+      <div class="msg" id="msg"></div>
+    </form></div>
+  </div>
+  <div class="cap"><span>● REC · 03:07 · DRA. ELEANOR HALE</span><span>00:43 · SEÑAL DEGRADADA</span></div>
+  <div class="panel corner" style="padding:22px 24px;margin-top:22px">
+    <div class="label" style="color:var(--neon)">// Instrucciones para el equipo</div>
+    <ol style="margin:14px 0 0;padding-left:22px;line-height:1.9">
+      <li>Cada agente ha recibido por un canal seguro su <b class="glow-c">credencial</b> y el enlace a su <b class="glow-c">misión individual</b>.</li>
+      <li>Entrad con el código de vuestra credencial y resolved la misión: cada una os dará <b class="glow">una cifra</b>.</li>
+      <li>Poned en común las cuatro cifras. Para colocarlas en orden, fijaos bien en el nombre del proyecto.</li>
+      <li>Escribid el código completo en la transmisión cifrada y pulsad <b>Descifrar</b>.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="noticias"><div class="wrap">
+  <div class="head">
+    <div><div class="label">Registro del complejo</div><h2>Últimos <span class="glow-c">comunicados</span></h2></div>
+    <p>Lo que Altacort ha contado… y lo que no.</p>
+  </div>
+  <div class="news">
+    <div class="panel"><div class="pic"><img src="media/apagon.jpg" alt="" style="object-position:center"><span class="tag t-a">Complejo</span></div>
+      <div class="bd"><span class="label">13 DIC 2026</span><h3>Apagón: 40 minutos a oscuras</h3><p>El sistema de reserva se activó de forma manual. Testigos vieron a alguien recorriendo la pasarela con una linterna.</p></div></div>
+    <div class="panel"><div class="pic"><img src="media/pasillo.jpg" alt="" style="object-position:center"><span class="tag t-r">Comunicado</span></div>
+      <div class="bd"><span class="label">11 DIC 2026</span><h3>Se busca equipo externo de contención</h3><p>Altacort confirma que ha contactado con un equipo sin ninguna relación con la empresa. «Necesitamos ojos nuevos».</p></div></div>
+    <div class="panel"><div class="pic"><img src="media/crane.jpg" alt="" style="object-position:78% 30%"><span class="tag t-d">Equipo</span></div>
+      <div class="bd"><span class="label">02 DIC 2026</span><h3>Victor Crane, nuevo jefe de seguridad nocturna</h3><p>El Dr. Crane supervisará los accesos al LAB-7 durante el turno de noche. «Nada entra ni sale sin que yo lo sepa».</p></div></div>
+    <div class="panel"><div class="pic"><img src="media/hale.jpg" alt="" style="object-position:center"><span class="tag t-n">Investigación</span></div>
+      <div class="bd"><span class="label">28 NOV 2026</span><h3>Hale presenta avances del Proyecto D.O.S.C.</h3><p>La directora científica asegura que M-7 «reacciona de un modo que nadie esperaba». No dio más detalles.</p></div></div>
+    <div class="panel"><div class="pic"><img src="media/camara.jpg" alt="" style="object-position:center"><span class="tag t-n">Instalaciones</span></div>
+      <div class="bd"><span class="label">06 NOV 2026</span><h3>Nueva cámara de contención en el LAB-7</h3><p>Altacort instala una cámara de última generación para albergar la muestra M-7. Su contenido es confidencial.</p></div></div>
+  </div>
+  <div class="feed">
+    <div><span class="label">12 DIC</span><b>Altacort niega cualquier incidente en sus instalaciones</b><span class="label">Comunicado</span></div>
+    <div><span class="label">10 DIC</span><b>Adelina, asistente del LAB-7: «De noche, el laboratorio suena distinto»</b><span class="label">Entrevista</span></div>
+    <div><span class="label">09 DIC</span><b>Viorel Aras, inversor extranjero, se interesa por las patentes de Altacort</b><span class="label">Empresa</span></div>
+    <div><span class="label">05 DIC</span><b>Cambio de turnos: Adelina pasa al turno de noche del Laboratorio 7</b><span class="label">Equipo</span></div>
+    <div><span class="label">04 DIC</span><b>Viorel Aras visita el complejo acompañado del Dr. Victor Crane</b><span class="label">Visitas</span></div>
+  </div>
+</div></section>
+
+<section id="equipo" style="background:var(--bg2)"><div class="wrap">
+  <div class="head">
+    <div><div class="label">Expedientes clasificados</div><h2>Equipo <span class="glow">seleccionado</span></h2></div>
+    <p>Cuatro agentes. Ninguna relación con Altacort. Cada uno ha recibido su propia misión por un canal seguro.</p>
+  </div>
+  <div class="team">
+    <div class="panel corner agent"><div class="L glow">D</div><h3>Agente D.</h3><div class="ln">MISIÓN<i style="width:60px"></i></div><div class="ln">CIFRA <span class="glow-r">?</span></div></div>
+    <div class="panel corner agent"><div class="L glow">O</div><h3>Agente O.</h3><div class="ln">MISIÓN<i style="width:48px"></i></div><div class="ln">CIFRA <span class="glow-r">?</span></div></div>
+    <div class="panel corner agent"><div class="L glow">S</div><h3>Agente S.</h3><div class="ln">MISIÓN<i style="width:70px"></i></div><div class="ln">CIFRA <span class="glow-r">?</span></div></div>
+    <div class="panel corner agent"><div class="L glow">C</div><h3>Agente C.</h3><div class="ln">MISIÓN<i style="width:54px"></i></div><div class="ln">CIFRA <span class="glow-r">?</span></div></div>
+  </div>
+</div></section>
+
+<section id="m7"><div class="wrap m7">
+  <div>
+    <div class="head" style="margin-bottom:16px"><div><div class="label">Normas internas</div><h2>Protocolo <span class="glow">LAB-7</span></h2></div></div>
+    <ol class="rules">
+      <li><b>Nadie trabaja solo.</b> Ninguna tarea se completa sin el resto del equipo.</li>
+      <li><b>Observad antes de actuar.</b> Cada detalle puede importar.</li>
+      <li><b>No forcéis los cierres.</b> Los sistemas responden al procedimiento, no a la fuerza.</li>
+      <li><b>Desconfiad de lo evidente.</b> No todo lo que lleva el logo de Altacort es auténtico.</li>
+      <li><b>Mantened la calma.</b> M-7 lo nota.</li>
+    </ol>
+  </div>
+  <div class="panel corner" style="padding:28px">
+    <div class="label">Muestra</div>
+    <div class="big glow">M-7</div>
+    <div class="stripe"></div>
+    <p>Clasificación: <span class="glow-r">restringida</span>. Origen: <span class="redact">████████</span>.</p>
+    <p style="color:var(--dim)">Se altera con la tensión. Se estabiliza en condiciones que el equipo científico aún no ha sabido explicar.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>ALTACORT BIOSYSTEMS · LAB-7 · REF. PRY-D.O.S.C.</span>
+  <span>Empresa, personajes y noticias ficticios · Escape room familiar de Nochevieja</span>
+</div></footer>
+
+<script>
+(function(){var t=document.getElementById('ticker');t.innerHTML+=t.innerHTML;})();
+(function(){var txt='Algo ha ido mal en el Laboratorio 7. La Dra. Hale ha desaparecido y la muestra M-7 está fuera de control. Altacort lo niega todo. Ella dejó un mensaje… para vosotros.',i=0,el=document.getElementById('typer');
+ (function w(){if(i<=txt.length){el.textContent=txt.slice(0,i++);setTimeout(w,28);}})();})();
+(function(){var T=new Date('2026-12-31T00:00:00+01:00').getTime();function p(n){return String(n).padStart(2,'0');}
+ function t(){var d=T-Date.now();if(d<=0){document.querySelector('.count').style.display='none';document.getElementById('cd-label').textContent='PROTOCOLO ACTIVO · ESPERAD INSTRUCCIONES';return;}
+ var s=Math.floor(d/1000);cd('d',p(Math.floor(s/86400)));cd('h',p(Math.floor(s%86400/3600)));cd('m',p(Math.floor(s%3600/60)));cd('s',p(s%60));}
+ function cd(k,v){document.getElementById('cd-'+k).textContent=v;}t();setInterval(t,1000);})();
+(function(){
+  var CODE='0312',fails=0,form=document.getElementById('form'),msg=document.getElementById('msg'),ins=[].slice.call(form.querySelectorAll('.slots input'));
+  ins.forEach(function(el,i){el.addEventListener('input',function(){el.value=el.value.replace(/\D/g,'');if(el.value&&ins[i+1])ins[i+1].focus();});
+    el.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!el.value&&ins[i-1])ins[i-1].focus();});});
+  form.addEventListener('submit',function(e){e.preventDefault();var v=ins.map(function(x){return x.value;}).join('');
+    if(v===CODE){msg.className='msg glow';msg.textContent='Acceso concedido · descifrando…';
+      setTimeout(function(){document.getElementById('screen').innerHTML='<video controls playsinline autoplay poster="media/poster.jpg"><source src="media/transmision.mp4" type="video/mp4"></video>';},900);}
+    else{fails++;msg.className='msg glow-r';msg.textContent=fails>=3?'Pista: D · O · S · C':'Código incorrecto · intento registrado';
+      form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');ins.forEach(function(x){x.value='';});ins[0].focus();}});
+})();
+console.log('%cALTACORT · LAB-7','font:700 18px monospace;color:#39ff9c');console.log('Si estáis leyendo esto, ya sabéis más de lo que deberíais.');
+</script>
+</body>
+</html>
