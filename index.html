@@ -109,7 +109,7 @@
         <div><b class="glow" id="cd-d">--</b><small>DÍAS</small></div><div><b class="glow" id="cd-h">--</b><small>HORAS</small></div>
         <div><b class="glow" id="cd-m">--</b><small>MIN</small></div><div><b class="glow" id="cd-s">--</b><small>SEG</small></div>
       </div>
-      <div class="row" style="border-top:0"><span class="label" id="cd-label" style="color:var(--neon)">Activación del protocolo · 31·12</span></div>
+      <div class="row" style="border-top:0"><span class="label" id="cd-label" style="color:var(--neon)">Activación del protocolo · 31·12 · 18:00</span></div>
     </div>
   </div>
 </div></section>
@@ -214,7 +214,7 @@ doscLog('visita','-');
 (function(){var t=document.getElementById('ticker');t.innerHTML+=t.innerHTML;})();
 (function(){var txt='Algo ha ido mal en el Laboratorio 7. La Dra. Hale ha desaparecido y la muestra M-7 está fuera de control. Altacort lo niega todo. Ella dejó un mensaje… para vosotros.',i=0,el=document.getElementById('typer');
  (function w(){if(i<=txt.length){el.textContent=txt.slice(0,i++);setTimeout(w,28);}})();})();
-(function(){var T=new Date('2026-12-31T00:00:00+01:00').getTime();function p(n){return String(n).padStart(2,'0');}
+(function(){var T=new Date('2026-12-31T18:00:00+01:00').getTime();function p(n){return String(n).padStart(2,'0');}
  function t(){var d=T-Date.now();if(d<=0){document.querySelector('.count').style.display='none';document.getElementById('cd-label').textContent='PROTOCOLO ACTIVO · ESPERAD INSTRUCCIONES';return;}
  var s=Math.floor(d/1000);cd('d',p(Math.floor(s/86400)));cd('h',p(Math.floor(s%86400/3600)));cd('m',p(Math.floor(s%3600/60)));cd('s',p(s%60));}
  function cd(k,v){document.getElementById('cd-'+k).textContent=v;}t();setInterval(t,1000);})();
